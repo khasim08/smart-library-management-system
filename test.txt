@@ -1,0 +1,165 @@
+# SMART LIBRARY MANAGEMENT SYSTEM - API TESTING GUIDE
+
+This document provides a detailed, step-by-step guide to testing every API endpoint in the project using tools like Postman or cURL.
+
+## 1. PRE-REQUISITES
+- Ensure the backend server is running (usually on `http://localhost:4000`).
+- Base URL: `http://localhost:4000/api`
+
+## 2. AUTHENTICATION (PUBLIC)
+
+### 2.1 Register a Librarian
+- **URL**: `POST /auth/register`
+- **Body (JSON)**:
+```json
+{
+  "name": "Admin Librarian",
+  "email": "librarian@test.com",
+  "password": "password123",
+  "role": "librarian",
+  "student_employee_id": "L001"
+}
+```
+- **Expected Response**: `200 OK` - "User registered successfully"
+
+### 2.2 Register a Student
+- **URL**: `POST /auth/register`
+- **Body (JSON)**:
+```json
+{
+  "name": "John Doe",
+  "email": "john@student.com",
+  "password": "password123",
+  "role": "user",
+  "student_employee_id": "S101"
+}
+```
+
+### 2.3 Login (To get JWT Token)
+- **URL**: `POST /auth/login`
+- **Body (JSON)**:
+```json
+{
+  "email": "librarian@test.com",
+  "password": "password123"
+}
+```
+- **Expected Response**: `200 OK` - Returns a `token` and `user` object.
+- **IMPORTANT**: Copy the `token` from the response. For all subsequent protected routes, add a header:
+  `Authorization: Bearer <your_token>`
+
+---
+
+## 3. BOOK MANAGEMENT (LIBRARIAN/ADMIN ONLY)
+
+### 3.1 Add a New Book
+- **URL**: `POST /books/add`
+- **Headers**: `Authorization: Bearer <librarian_token>`
+- **Body (JSON)**:
+```json
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "category": "Software Engineering",
+  "quantity": 5
+}
+```
+
+### 3.2 Search Books (Public/Auth)
+- **URL**: `GET /books/search?q=Clean`
+- **Expected Response**: `200 OK` - Returns a list of matching books.
+
+### 3.3 Update Book Stock
+- **URL**: `PUT /books/update`
+- **Headers**: `Authorization: Bearer <librarian_token>`
+- **Body (JSON)**:
+```json
+{
+  "book_id": 1,
+  "title": "Clean Code (Updated)",
+  "quantity": 10
+}
+```
+
+---
+
+## 4. BORROW WORKFLOW
+
+### 4.1 Student Requests a Book
+- **URL**: `POST /issue/request`
+- **Headers**: `Authorization: Bearer <student_token>`
+- **Body (JSON)**:
+```json
+{
+  "book_id": 1
+}
+```
+
+### 4.2 Librarian Lists Pending Requests
+- **URL**: `GET /issue/listRequests`
+- **Headers**: `Authorization: Bearer <librarian_token>`
+- **Expected Response**: List of requests with `record_id`.
+
+### 4.3 Librarian Approves Request
+- **URL**: `POST /issue/approve`
+- **Headers**: `Authorization: Bearer <librarian_token>`
+- **Body (JSON)**:
+```json
+{
+  "record_id": 1,
+  "action": "approve"
+}
+```
+
+### 4.4 Librarian Issues Book Directly (Manual)
+- **URL**: `POST /issue/issueBook`
+- **Headers**: `Authorization: Bearer <librarian_token>`
+- **Body (JSON)**:
+```json
+{
+  "user_id": 2,
+  "book_id": 1,
+  "return_date": "2024-05-01"
+}
+```
+
+### 4.5 Librarian Returns Book
+- **URL**: `POST /issue/returnBook`
+- **Headers**: `Authorization: Bearer <librarian_token>`
+- **Body (JSON)**:
+```json
+{
+  "record_id": 1
+}
+```
+
+---
+
+## 5. AI FEATURES (CONTEXTUAL REASONING)
+
+### 5.1 Student Recommendations
+- **URL**: `GET /ai/recommend`
+- **Headers**: `Authorization: Bearer <student_token>`
+- **Expected Response**: `200 OK` - Returns AI-suggested books based on history and stock.
+
+### 5.2 Librarian Demand Prediction
+- **URL**: `POST /ai/predictDemand`
+- **Headers**: `Authorization: Bearer <librarian_token>`
+- **Expected Response**: `200 OK` - Returns ranked list of high-demand books and strategic advice.
+
+---
+
+## 6. REPORTS & HISTORY
+
+### 6.1 View User History
+- **URL**: `GET /history/userHistory`
+- **Headers**: `Authorization: Bearer <student_token>`
+
+### 6.2 Generate Global Report
+- **URL**: `GET /reports/generate`
+- **Headers**: `Authorization: Bearer <librarian_token>`
+- **Expected Response**: `200 OK` - Returns summary of today's issues, returns, and overdue books.
+
+### 6.3 List All Users
+- **URL**: `GET /users/list`
+- **Headers**: `Authorization: Bearer <librarian_token>`

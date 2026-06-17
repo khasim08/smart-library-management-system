@@ -1,0 +1,686 @@
+﻿ABSTRACT
+
+
+Early identification of diseases based on symptoms is a critical aspect of healthcare decision-making. Existing disease prediction systems often rely on a limited number of symptoms and provide direct predictions without interactive analysis. Such systems fail to reflect real-world medical reasoning, where doctors progressively analyze symptoms and ask follow-up questions to arrive at an accurate diagnosis. This limitation reduces prediction accuracy and user trust.
+To address these challenges, this project proposes a Smart Disease Prediction System using AI-Driven Symptom Reasoning that mimics a doctor’s diagnostic process. The system initially collects basic symptoms, severity, and duration from the user. A Machine Learning model, such as Naive Bayes or Decision Tree, is used to shortlist probable diseases along with their probability scores. Instead of producing immediate results, an Artificial Intelligence reasoning module dynamically generates follow-up questions based on information gain, focusing on symptoms that best differentiate among the top predicted diseases.
+With each user response, the system updates the symptom data and re-evaluates disease probabilities through multiple iterations. Finally, the system presents the top predicted diseases with confidence percentages, common causes, and precautionary measures, along with a recommendation to consult a medical professional. The proposed system demonstrates how the integration of AI-driven reasoning with Machine Learning enhances prediction accuracy, interactivity, and reliability in preliminary healthcare assessment.
+
+
+
+
+________________
+
+
+TABLE OF CONTENTS
+
+
+TITLE
+	PAGE NO
+	ABSTRACT
+	I
+	LIST OF FIGURES
+	VI
+	LIST OF SYMBOLS
+	VII
+	LIST OF ABBREVIATIONS
+	XI
+	CHAPTER 1: INTRODUCTION
+	1
+	1.1 GENERAL
+	1
+	1.2 OBJECTIVE
+	2
+	1.3 SCOPE OF THE PROJECT
+	3
+	1.4 PROBLEM STATEMENT
+	4
+	1.5 EXISTING SYSTEM
+	5
+	    1.5.1 EXISTING SYSTEM DISADVANTAGES
+	6
+	1.6 LITERATURE SURVEY
+	7
+	1.7 PROPOSED SYSTEM
+	12
+	   1.7.1 PROPOSED SYSTEM ADVANTAGES
+	12
+	CHAPTER 2: PROJECT DESCRIPTION
+	13
+	2.1 GENERAL
+	13
+	2.2 METHODOLOGIES
+	14
+	   2.2.1 MODULES NAME
+	14
+	   2.2.2 MODULES EXPLANATION
+	15
+	2.3 MODULES DIAGRAM
+	16
+	   2.3.1 USER INTERFACE DESIGN
+	17
+	   2.3.2 USERS
+	18
+	2.4 GIVEN INPUT - EXPECTED OUTPUT
+	19
+	2.5 TECHNIQUE OR ALGORITHM USED
+	21
+	   2.5.1 PROPOSED ALGORITHM
+	21
+	   2.5.2 EXISTING ALGORITHM
+	23
+	CHAPTER 3: REQUIREMENTS ENGINEERING
+	24
+	3.1 GENERAL
+	24
+	3.2 HARDWARE REQUIREMENTS
+	24
+	3.3 SOFTWARE REQUIREMENTS
+	25
+	   3.3.1 PYTHON
+	26
+	   3.3.2 HISTORY PYTHON
+	26
+	   3.3.3 IMPORTANCE OF PYTHON
+	27
+	   3.3.4 FEATURES OF PYTHON
+	27
+	   3.3.5 LIBRARIES USED IN PYTHON
+	29
+	3.4 FUNCTIONAL REQUIREMENTS
+	30
+	3.5 NON-FUNCTIONAL REQUIREMENTS
+	31
+	3.6 DOMAIN REQUIREMENTS
+	32
+	CHAPTER 4: SYSTEM DESIGN
+	34
+	4.1 GENERAL
+	34
+	4.2 SYSTEM ARCHITECTURE
+	36
+	4.3 UML
+	37
+	   4.3.1 USE CASE DIAGRAM
+	37
+	   4.3.2 CLASS DIAGRAM
+	38
+	   4.3.3 OBJECT DIAGRAM
+	39
+	   4.3.4 COMPONENT DIAGRAM
+	40
+	   4.3.5 DEPLOYMENT DIAGRAM
+	41
+	   4.3.6 SEQUENCE DIAGRAM
+	42
+	   4.3.7 COLLABORATION DIAGRAM
+	43
+	   4.3.8 STATE DIAGRAM
+	44
+	   4.3.9 ACTIVITY DIAGRAM
+	45
+	4.4 DATA FLOW DIAGRAM
+	46
+	4.5 E-R DIAGRAM
+	48
+	4.6 GUI DESIGN
+	49
+	   4.6.1 COMPONENTS OF GUI
+	53
+	   4.6.2 FEATURES OF GUI
+	55
+	CHAPTER 5: IMPLEMENTATION
+	57
+	5.1 GENERAL
+	57
+	5.2 IMPLEMENTATION
+	57
+	CHAPTER 6: SNAPSHOTS
+	75
+	6.1 GENERAL
+	75
+	6.2 OUTPUT SNAPSHOTS CHAPTER
+	76
+	CHAPTER 7: SOFTWARE TESTING
+	82
+	7.1 GENERAL
+	82
+	7.2 DEVELOPING METHODOLOGIES
+	83
+	7.3 TEST STRATEGY
+	83
+	    7.3.1 LEVELS OF TESTING
+	84
+	    7.3.2 TEST CASE TYPE - GUI
+	85
+	   7.3.3 TYPES OF TESTING
+	86
+	   7.3.4 TEST DESIGN TECHNIQUES
+	87
+	   7.3.5 TEST ENVIRONMENT
+	88
+	             7.4 ACCEPTANCE CRITERIA
+	90
+	   7.4.1 ACCEPTANCE TESTING
+	91
+	7.5 BUILD THE TEST PLAN
+	92
+	CHAPTER 8: CONCLUSION AND REFERENCES
+	93
+	8.1 CONCLUSION
+	93
+	8.2 FUTURE ENHANCEMENT
+	94
+	8.3 REFERENCES
+	95
+	
+
+                                                                                                                  
+
+
+________________
+LIST OF FIGURES
+
+
+FIGURE NO
+	NAME OF THE FIGURE
+	PAGE NO.
+	2.3
+	MODULES DIAGRAM
+	16
+	2.3.1
+	USER INTERFACE DIAGRAM
+	18
+	3.3.5
+	NUMPY,PANDAS,MATPLOTLIB,JOBLIB etc..
+	29
+	4.2
+	SYSTEM ARCHITECTURE
+	36
+	4.3.1
+	USE CASE DIAGRAM
+	37
+	4.3.2
+	CLASS DIAGRAM
+	38
+	4.3.3
+	OBJECT DIAGRAM
+	39
+	4.3.4
+	COMPONENT DIAGRAM
+	40
+	4.3.5
+	DEPLOYMENT DIAGRAM
+	41
+	4.3.6
+	SEQUENCE DIAGRAM
+	42
+	4.3.7
+	COLLABRATION DIAGRAM
+	43
+	4.3.8
+	STATE DIAGRAM
+	44
+	4.3.9
+	ACTIVITY DIAGRAM
+	45
+	4.4
+	DATA FLOW DIAGRAM
+	46
+	4.5
+	E-R DIAGRAM
+	48
+	4.6
+	GUI DESIGN
+	49
+	6.2.1
+	LOGIN & REGISTER PAGE
+	76
+	6.2.2
+	HOME & SYMPTOM SELECTOR
+	77
+	6.2.3
+	ITERATIVE REASONING PANEL
+	78
+	6.2.4
+	AI DIAGNOSIS RESULTS
+	79
+	6.2.5
+	USER HISTORY LOG
+	80
+	6.2.6
+	ADMIN MONITORING DASHBOARD
+	81
+	
+
+LIST OF SYMBOLS
+S.NO
+	NOTATION
+NAME
+	NOTATION
+	DESCRIPTION
+	
+
+
+
+
+
+
+
+1.
+	
+
+
+
+
+
+  
+
+CLASS  
+	
+
+
+
+
+
+
+
+              + public  
+               -private    
+	
+
+REPRESENTS A COLLECTION OF SIMILAR ENTITIES GROUPED TOGETHER
+	
+
+
+
+
+
+
+
+2.
+	
+
+
+
+
+
+
+
+ASSOCIATON
+	
+
+
+
+
+
+Class A
+	NAME
+	Class B
+	
+
+
+
+	
+
+	
+
+	Class A
+	Class B
+	
+
+	
+
+	ASSOCIATION REPRESENTS STATIC RELATIONSHIPS BETWEEN CLASSES.ROLES REPRESENTS THE WAY THE TWO CLASSES SEE EACH .
+	
+
+
+
+
+
+
+
+3.
+	
+
+
+
+
+
+
+
+ACTOR
+	
+
+
+
+  
+
+
+
+
+
+	
+
+IT AGGREGATES SEVERAL CLASSES INTO A SINGLE CLASSES.
+	 
+
+
+
+
+
+
+
+
+ 
+ 4. 
+ 
+ 
+
+
+	 
+
+
+
+
+
+
+
+
+
+
+Aggregation 
+	
+
+
+
+
+
+Class A
+	  
+
+	Class B
+	
+
+	
+
+Class A
+	  
+
+	Class B
+	
+
+	
+
+	 
+Interaction between the system and external environment 
+	 
+ 
+ 
+5. 
+	 Relation 
+(uses) 
+	
+
+uses
+	Used for additional process communication
+	 6. 
+	Relation 
+(extends) 
+	  
+
+
+
+extends
+	Extends relationship is used when one use case is similar to another use case but does a bit more. 
+	 7. 
+	 
+Communication 
+	
+
+
+
+
+
+
+
+  
+
+	 
+Communication between various use cases. 
+	 9. 
+	 
+Initial State 
+	
+
+  
+
+	 
+Initial state of the object 
+	 9. 
+	 
+Initial State 
+	
+
+  
+
+	 
+Initial state of the object 
+	 
+ 
+ 
+10. 
+	 
+Final state 
+	
+
+                                     
+	 Final state of the object 
+	 
+11. 
+	 
+Control flow 
+	
+
+
+
+  
+
+	
+
+Represents various control flow between the states. 
+	 
+ 
+ 
+12. 
+	 
+ 
+ 
+Decision box 
+	
+
+
+
+  
+
+	 
+Represents decision making process from a constraint 
+	 
+13. 
+	 
+ 
+Usecase 
+	  
+  
+
+	 
+Interaction between the system and external environment. 
+	 
+14. 
+	 
+Component 
+	
+
+
+
+
+
+  
+
+	 
+Represents physical modules which are a collection of components. 
+	 
+ 
+ 
+15. 
+	 
+ 
+ 
+Node 
+	
+
+
+
+
+
+  
+
+
+
+	Represents physical modules which are a collection of components.
+	 
+ 
+ 
+16. 
+	 
+Data 
+Process/State 
+	
+
+
+
+  
+
+	A circle in DFD represents a state or process which has been triggered due to some event or action.
+	 
+ 
+ 
+17. 
+	 
+ 
+ 
+External entity 
+	
+
+
+
+
+
+
+
+
+
+  
+
+	 
+ 
+Represents external entities such as keyboard,sensors,etc. 
+	 
+ 
+ 
+18. 
+	 
+ 
+Transition 
+	
+
+  
+
+
+
+
+
+
+
+
+
+
+
+	Represents communication that occurs between processes. 
+	 
+19. 
+	 
+Object Lifeline 
+	
+
+  
+
+
+
+
+
+	 Represents the vertical dimensions that the object communications. 
+	 
+20. 
+	 
+Message 
+	
+
+  
+ Message
+	 
+Represents the message exchanged. 
+	
+
+                                                   
+   
+________________
+
+
+LIST OF ABBREVIATION
+
+
+S.No
+	Abbreviation
+	Expansion
+	1
+	DB
+	Database
+	2
+	ML
+	Machine Learning
+	3
+	RF
+	Random Forest
+	4
+	CSV
+	Comma Separated Values
+	5
+	PKL
+	Pickle File
+	6
+	API
+	Application Programming Interface
+	7
+	LLM
+	Large Language Model
+	8
+	JWT
+	JSON Web Token
+	9
+	HTML
+	HyperText Markup Language
+	10
+	CSS
+	Cascading Style Sheets
+	11
+	GUI
+	Graphical User Interface
+	12
+	URL
+	Uniform Resource Locator
+	13
+	JS
+	JavaScript
+	14
+	SQL
+	Structured Query Language
